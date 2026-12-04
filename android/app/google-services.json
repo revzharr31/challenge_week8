@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "446095754071",
+    "project_id": "latihan-week8-91100",
+    "storage_bucket": "latihan-week8-91100.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:446095754071:android:01798b8931f24bca507412",
+        "android_client_info": {
+          "package_name": "com.example.latihan_week8"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGLgtp40-usClWGVrrl-l0wYBT6_fpaRk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
