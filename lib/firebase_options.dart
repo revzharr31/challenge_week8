@@ -25,10 +25,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
         return windows;
       case TargetPlatform.linux:
@@ -43,6 +40,21 @@ class DefaultFirebaseOptions {
     }
   }
 
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'AIzaSyBGLgtp40-usClWGVrrl-l0wYBT6_fpaRk',
+    appId: '1:446095754071:android:01798b8931f24bca507412',
+    messagingSenderId: '446095754071',
+    projectId: 'latihan-week8-91100',
+    storageBucket: 'latihan-week8-91100.firebasestorage.app',
+  );
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyCy4kguZMQgobo0P3A0WmPexHQ_LiRQEc4',
+    appId: '1:446095754071:ios:30ae0f6b4f1111b6507412',
+    messagingSenderId: '446095754071',
+    projectId: 'latihan-week8-91100',
+    storageBucket: 'latihan-week8-91100.firebasestorage.app',
+    iosBundleId: 'com.example.latihanWeek8',
+  );
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyBMWLAcRtIP71uA3xU1Udz0cHbTu61E0Fo',
     appId: '1:446095754071:web:ee84d3d350be5851507412',
@@ -52,21 +64,12 @@ class DefaultFirebaseOptions {
     storageBucket: 'latihan-week8-91100.firebasestorage.app',
     measurementId: 'G-BXM6V6QWT6',
   );
-
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBGLgtp40-usClWGVrrl-l0wYBT6_fpaRk',
-    appId: '1:446095754071:android:01798b8931f24bca507412',
-    messagingSenderId: '446095754071',
-    projectId: 'latihan-week8-91100',
-    storageBucket: 'latihan-week8-91100.firebasestorage.app',
-  );
-
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCy4kguZMQgobo0P3A0WmPexHQ_LiRQEc4',
-    appId: '1:446095754071:ios:30ae0f6b4f1111b6507412',
-    messagingSenderId: '446095754071',
-    projectId: 'latihan-week8-91100',
-    storageBucket: 'latihan-week8-91100.firebasestorage.app',
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyDe6SNu-05Izcjw3t3OwL6p4chknix62gQ',
+    appId: '1:395352529457:ios:34257d97f8c85533f45310',
+    messagingSenderId: '395352529457',
+    projectId: 'latihan-week8-13d0f',
+    storageBucket: 'latihan-week8-13d0f.firebasestorage.app',
     iosBundleId: 'com.example.latihanWeek8',
   );
 

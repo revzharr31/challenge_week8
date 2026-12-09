@@ -1,9 +1,7 @@
-
-import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:latihan_week8/services/auth_service.dart';
 import 'package:latihan_week8/util/rounded_button.dart';
-
-User? loggedinUser;
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,42 +11,28 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final _auth = FirebaseAuth.instance;
+  String? _userEmail;
 
   @override
   void initState() {
     super.initState();
-    getCurrentUser();
+    _loadCurrentUser();
   }
 
-  void getCurrentUser() {
-    final user = _auth.currentUser;
-
-    if (user != null) {
-      loggedinUser = user;
-    }
+  void _loadCurrentUser() {
+    final sessionUser = AuthService.instance.currentUser;
+    final firebaseUser = FirebaseAuth.instance.currentUser;
+    _userEmail = sessionUser?.email ?? firebaseUser?.email;
   }
 
-  Future<void> logout() async {
-    try {
-      await _auth.signOut();
-
-      if (!mounted) return;
-
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        'welcome_screen',
-        (route) => false,
-      );
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Gagal melakukan logout. Silakan coba lagi.'),
-        ),
-      );
-    }
+  Future<void> _handleLogout() async {
+    await AuthService.instance.logout();
+    if (!mounted) return;
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      'welcome_screen',
+      (route) => false,
+    );
   }
 
   @override
@@ -57,19 +41,20 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         centerTitle: true,
         automaticallyImplyLeading: false,
-        actions: [
+        actions: <Widget>[
           Padding(
             padding: const EdgeInsets.only(right: 20.0),
             child: GestureDetector(
-              onTap: logout,
+              onTap: _handleLogout,
               child: const Icon(
                 Icons.power_settings_new,
                 size: 26.0,
+                color: Colors.white,
               ),
             ),
           ),
         ],
-        title: const Text('Home Page'),
+        title: const Text('Home Page', style: TextStyle(color: Colors.white)),
         backgroundColor: const Color(0xFF6F35A5),
       ),
       body: Center(
@@ -77,14 +62,19 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+            children: <Widget>[
               const Text(
-                "Welcome to Goal Tracker!",
-                style: TextStyle(
-                  fontSize: 20.0,
-                  fontWeight: FontWeight.bold,
-                ),
+                'Welcome to Goal Tracker!',
+                style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
               ),
+              if (_userEmail != null) ...[
+                const SizedBox(height: 8.0),
+                Text(
+                  'Login sebagai: $_userEmail',
+                  style: const TextStyle(fontSize: 14.0, color: Colors.black54),
+                ),
+              ],
+              const SizedBox(height: 16.0),
               RoundedButton(
                 colour: const Color(0xFF6F35A5),
                 title: 'To Do List',

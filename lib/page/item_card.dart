@@ -1,62 +1,62 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class ItemCard extends StatelessWidget {
-  final String descTask;
-  final String dateCreate;
-  final String dueDate;
+  final String desc_task;
+  final String date_create;
+  final String due_date;
   final String priority;
   final String documentId;
 
   ItemCard(
-    this.descTask,
-    this.dateCreate,
-    this.dueDate,
+    this.desc_task,
+    this.date_create,
+    this.due_date,
     this.priority,
     this.documentId, {
     super.key,
   });
 
-  final CollectionReference<Map<String, dynamic>> mahasiswa =
-      FirebaseFirestore.instance.collection('todo');
-
   @override
   Widget build(BuildContext context) {
+    FirebaseFirestore firestore = FirebaseFirestore.instance;
+    CollectionReference mahasiswa = firestore.collection('todo');
+
+    double screenWidth = MediaQuery.of(context).size.width;
+
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 10,
-      ),
+      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(9),
-        border: Border.all(
-          color: const Color(0xFF6F35A5),
-        ),
+        border: Border.all(color: const Color(0xFF6F35A5)),
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  descTask,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                SizedBox(
+                  width: screenWidth * 0.5,
+                  child: Text(
+                    desc_task,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
                   ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
                 ),
                 Text(
-                  "Date Create: $dateCreate",
+                  "Date Create: $date_create",
                   style: const TextStyle(fontSize: 14),
                 ),
                 Text(
-                  "Due Date: $dueDate",
+                  "Due Date: $due_date",
                   style: const TextStyle(fontSize: 14),
                 ),
                 Text(
@@ -66,113 +66,85 @@ class ItemCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
-
-          // Tombol Edit
-          SizedBox(
-            height: 40,
-            width: 40,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF6F35A5),
-                padding: EdgeInsets.zero,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              onPressed: () {
-                Navigator.pushNamed(
-                  context,
-                  'update_mhs',
-                  arguments: {
-                    'desc_task': descTask,
-                    'date_create': dateCreate,
-                    'due_date': dueDate,
-                    'priority': priority,
-                    'documentId': documentId,
-                  },
-                );
-              },
-              child: const Icon(
-                Icons.edit,
-                color: Colors.white,
-              ),
-            ),
-          ),
-
-          const SizedBox(width: 8),
-
-          // Tombol Delete
-          SizedBox(
-            height: 40,
-            width: 40,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF6F35A5),
-                padding: EdgeInsets.zero,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              onPressed: () {
-                showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (dialogContext) {
-                    return AlertDialog(
-                      title: const Text("Warning"),
-                      content: const Text("Remove this data?"),
-                      actions: [
-                        TextButton(
-                          onPressed: () {
-                            Navigator.pop(dialogContext);
-                          },
-                          child: const Text('CANCEL'),
-                        ),
-                        TextButton(
-                          onPressed: () async {
-                            try {
-                              await mahasiswa
-                                  .doc(documentId)
-                                  .delete();
-
-                              if (!context.mounted) return;
-
-                              Navigator.pop(dialogContext);
-
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Data berhasil dihapus.',
-                                  ),
-                                ),
-                              );
-                            } catch (e) {
-                              if (!context.mounted) return;
-
-                              Navigator.pop(dialogContext);
-
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Gagal menghapus data.',
-                                  ),
-                                ),
-                              );
-                            }
-                          },
-                          child: const Text('REMOVE'),
-                        ),
-                      ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              SizedBox(
+                height: 40,
+                width: screenWidth * 0.14,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    backgroundColor: const Color(0xFF6F35A5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: const Center(
+                    child: Icon(Icons.edit, color: Colors.white),
+                  ),
+                  onPressed: () {
+                    Navigator.pushNamed(
+                      context,
+                      'update_todo',
+                      arguments: {
+                        'desc_task': desc_task,
+                        'date_create': date_create,
+                        'due_date': due_date,
+                        'priority': priority,
+                        'documentId': documentId,
+                      },
                     );
                   },
-                );
-              },
-              child: const Icon(
-                Icons.delete,
-                color: Colors.white,
+                ),
               ),
-            ),
+              const SizedBox(width: 8),
+              SizedBox(
+                height: 40,
+                width: screenWidth * 0.14,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    backgroundColor: const Color(0xFF6F35A5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: const Center(
+                    child: Icon(Icons.delete, color: Colors.white),
+                  ),
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (BuildContext dialogContext) {
+                        return AlertDialog(
+                          title: const Text("Warning"),
+                          content: const Text("Remove this data?"),
+                          actions: <Widget>[
+                            TextButton(
+                              child: const Text('CANCEL'),
+                              onPressed: () {
+                                Navigator.of(dialogContext).pop();
+                              },
+                            ),
+                            TextButton(
+                              child: const Text('REMOVE'),
+                              onPressed: () async {
+                                await mahasiswa.doc(documentId).delete();
+                                if (dialogContext.mounted) {
+                                  Navigator.of(dialogContext).pop();
+                                }
+                              },
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ],
       ),
